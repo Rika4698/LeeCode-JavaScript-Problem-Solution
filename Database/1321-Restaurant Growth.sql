@@ -24,3 +24,12 @@ SELECT visited_on, amount,
     FROM Customer
  )
  ORDER BY visited_on
+
+
+--  WITH ব্যবহার করে আমরা একটি temporary result তৈরি করতে পারি। এটাকে বলে CTE (Common Table Expression)।
+
+-- সহজভাবে:
+-- - প্রথমে একটা query চালাব।
+-- - তার result-কে একটা নাম দেব।
+-- - পরবর্তী query-তে সেই result ব্যবহার করব।
+-- এখানে: daily_total হলো আমাদের CTE-এর নাম।
