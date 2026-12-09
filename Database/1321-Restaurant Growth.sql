@@ -33,3 +33,50 @@ SELECT visited_on, amount,
 -- - তার result-কে একটা নাম দেব।
 -- - পরবর্তী query-তে সেই result ব্যবহার করব।
 -- এখানে: daily_total হলো আমাদের CTE-এর নাম।
+
+
+-- SUM() OVER() কী করছে?
+-- এখন সবচেয়ে গুরুত্বপূর্ণ অংশ:
+-- SUM(daily_amount) OVER (
+--     ORDER BY visited_on
+--     ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+-- ) AS amount
+
+
+-- এটাকে বলে Window Function। এর কাজ হলো প্রতিটি দিনের জন্য আগের ৬ দিনসহ বর্তমান দিনের total income বের করা।
+
+-- এখানে কয়েকটি বিষয় বুঝতে হবে।
+
+-- A. SUM(daily_amount)
+-- এটি daily income যোগ করে।
+
+-- যেমন:
+-- 100 + 110 + 120 + 130 + 110 + 140 + 150 Result: 860
+
+
+-- B. OVER() বলে দেয় কোন rows-এর উপর calculation হবে। সাধারণ SUM() পুরো group-এর total বের করে। কিন্তু SUM() OVER() ব্যবহার করলে প্রতিটি row-এর জন্য আলাদা calculation করা যায়।
+
+-- C. ORDER BY visited_on এটি date অনুযায়ী পুরোনো থেকে নতুন সাজায়।
+
+-- যেমন:
+-- 2019-01-01
+-- 2019-01-02
+-- 2019-01-03
+-- 2019-01-04
+-- ...
+-- 2019-01-10
+
+
+-- কারণ আমাদের প্রতিদিনের income ধারাবাহিকভাবে হিসাব করতে হবে।
+
+-- D. ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+-- এটাই সবচেয়ে গুরুত্বপূর্ণ অংশ।
+
+
+
+-- এর অর্থ:
+-- - 6 PRECEDING = বর্তমান row-এর আগের ৬টি row।
+-- - CURRENT ROW = বর্তমান row নিজেই।
+-- অর্থাৎ:
+
+-- আগের ৬ দিন + বর্তমান দিন = মোট ৭ দিন।
